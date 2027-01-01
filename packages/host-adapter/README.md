@@ -1,4 +1,4 @@
-# @redpacket-bangbang/host-adapter (2.14.0)
+# @redpacket-bangbang/host-adapter (2.14.4)
 
 **离线准备包 / offline preparation package only** — 宿主环境适配（唯一 I/O 层） / only host I/O layer.
 
