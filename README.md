@@ -1,8 +1,10 @@
 # Red and Blue — layered offline npm packages
 
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)
+
 > Ladies and Gentlemen, Happy New Year!
 
-Three deterministic, zero-dependency, zero-install-hook layered packages, extracted verbatim from the owner-verified `2.14.0` tarballs:
+Three deterministic, zero-dependency, zero-install-hook layered packages, extracted verbatim from the owner-verified `2.14.4` tarballs:
 
 | Package | Role |
 |---|---|
