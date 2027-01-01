@@ -1,0 +1,23 @@
+{
+  "artifact": "redpacket_bangbang_npm_engine_architecture",
+  "layer": "engine",
+  "ioFree": true,
+  "nodeBuiltins": [],
+  "requires": [],
+  "allowedSiblingDependencies": [],
+  "exports": ["GATES", "BOARD_SPEC", "CHANNELS", "MAX_ROWS", "utf8Bytes", "sha256Hex", "hmacSha256Hex", "canonicalJson", "rankByMarketCap", "blindCommitments", "aggregateSlots", "boardSpec", "honestStatus", "verifyBoundary"],
+  "forbiddenApis": ["require", "process", "Buffer", "Date", "Math.random", "fetch", "setTimeout", "setInterval", "fs", "http", "https", "net", "os", "path", "child_process", "__dirname", "__filename", "globalThis", "console", "eval", "Function"],
+  "honestBoundary": {
+    "publicLaunchAllowed": false,
+    "productionReadinessGate": "blocked",
+    "productionCollectionEnabled": false,
+    "qualityScoreIsGate": false,
+    "standardsMatrixIsGate": false,
+    "realVendorPayoutReceiptsNow": 0,
+    "assistantRevenueGenerated": 0,
+    "externallyCertified": false,
+    "ownerEvidenceCompleted": 0,
+    "unlocksNoGate": true
+  },
+  "unlocksNoGate": true
+}

@@ -1,0 +1,45 @@
+{
+  "architecture": "architecture.json",
+  "dependencies": {},
+  "description": "轻量 CLI（仅参数解析与展示） / parse and display only",
+  "devDependencies": {},
+  "files": [
+    "package/README.md",
+    "package/architecture.json",
+    "package/index.js"
+  ],
+  "keywords": [
+    "redpacket-bangbang",
+    "offline",
+    "loopback",
+    "layered"
+  ],
+  "license": "MIT",
+  "name": "@redpacket-bangbang/cli",
+  "optionalDependencies": {},
+  "peerDependencies": {},
+  "publishNote": "Ladies and Gentlemen, Happy New Year!",
+  "redpacketBangbang": {
+    "assistantRevenueGenerated": 0,
+    "externalDependencies": 0,
+    "externalNetworkCalls": 0,
+    "externallyCertified": false,
+    "installHooks": 0,
+    "loopbackOnly": true,
+    "note": "Owner-authorized npm package publication only; B01-B07 production/commercial launch gates remain active; not a certification.",
+    "ownerEvidenceCompleted": 0,
+    "productionCollectionEnabled": false,
+    "productionReadinessGate": "blocked",
+    "publicationAllowed": true,
+    "publishedToRegistry": false,
+    "realVendorPayoutReceiptsNow": 0,
+    "sourceVerifiedSha256": "9241637bbe5508a9319ea7798cfbc77a61a852738e3f7ec3b921f88c958650b4",
+    "unlocksNoGate": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Songsong13667288759/redpacket-bangbang-npm.git"
+  },
+  "scripts": {},
+  "version": "2.14.0"
+}

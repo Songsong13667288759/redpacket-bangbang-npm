@@ -1,0 +1,20 @@
+{
+  "@redpacket-bangbang/engine": {
+    "version": "2.14.0",
+    "sourceTarball": "engine-2.14.0.tgz",
+    "sourceSha256": "6bc99f5d93f4da2aa43db5a414e42fa7ead1c92f64807ba4c987aa1e582901e4",
+    "files": 5
+  },
+  "@redpacket-bangbang/cli": {
+    "version": "2.14.0",
+    "sourceTarball": "cli-2.14.0.tgz",
+    "sourceSha256": "9241637bbe5508a9319ea7798cfbc77a61a852738e3f7ec3b921f88c958650b4",
+    "files": 5
+  },
+  "@redpacket-bangbang/host-adapter": {
+    "version": "2.14.0",
+    "sourceTarball": "host-adapter-2.14.0.tgz",
+    "sourceSha256": "0ae1396e132e0ce8debefe7e7c11f784cae36d3b1f48fc1f2ef17fad2142e336",
+    "files": 6
+  }
+}

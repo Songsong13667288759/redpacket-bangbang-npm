@@ -1,0 +1,13 @@
+{
+  "artifact": "redpacket_bangbang_npm_cli_architecture",
+  "layer": "cli",
+  "role": "argument parsing and presentation only",
+  "ioFree": true,
+  "nodeBuiltins": [],
+  "requires": [],
+  "allowedSiblingDependencies": [],
+  "injectedContracts": ["engine", "stdout", "stderr", "version", "input"],
+  "exports": ["COMMANDS", "USAGE", "FOOTER", "parseArgs", "formatResult", "runCli"],
+  "forbiddenApis": ["require", "process", "Buffer", "Date", "Math.random", "fetch", "setTimeout", "setInterval", "fs", "http", "https", "net", "os", "path", "child_process", "__dirname", "__filename", "globalThis", "console", "eval", "Function"],
+  "unlocksNoGate": true
+}

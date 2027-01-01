@@ -1,0 +1,17 @@
+{
+  "artifact": "redpacket_bangbang_npm_host_adapter_architecture",
+  "layer": "host-adapter",
+  "role": "only I/O layer bridging engine and CLI to the host runtime",
+  "ioLayerOnly": true,
+  "allowedBuiltins": ["fs", "http", "os", "path"],
+  "forbiddenBuiltins": ["https", "net", "tls", "dgram", "dns", "child_process", "cluster", "worker_threads"],
+  "allowedSiblingDependencies": ["@redpacket-bangbang/engine", "@redpacket-bangbang/cli"],
+  "loopbackOnly": true,
+  "loopbackHost": "127.0.0.1",
+  "defaultPort": 8770,
+  "maxJsonBytes": 1048576,
+  "noOutboundNetwork": true,
+  "noPrivateKeyReads": true,
+  "exports": ["ALLOWED_BUILTINS", "FORBIDDEN_BUILTINS", "LOOPBACK_HOST", "DEFAULT_PORT", "MAX_JSON_BYTES", "assertLoopback", "createHost"],
+  "unlocksNoGate": true
+}
