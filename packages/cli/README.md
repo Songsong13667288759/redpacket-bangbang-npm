@@ -1,4 +1,4 @@
-# @redpacket-bangbang/cli (2.14.0)
+# @redpacket-bangbang/cli (2.14.4)
 
 **离线准备包 / offline preparation package only** — 轻量 CLI（仅参数解析与展示） / parse and display only.
 
