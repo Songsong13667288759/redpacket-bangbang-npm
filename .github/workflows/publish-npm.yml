@@ -1,0 +1,74 @@
+# Trusted Publisher binding MUST use workflow filename: publish-npm.yml
+# No NPM_TOKEN / NODE_AUTH_TOKEN / .npmrc auth token anywhere in this workflow.
+name: Publish Red and Blue npm packages (OIDC Trusted Publishing)
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Package short name to publish"
+        required: true
+        type: choice
+        options:
+          - engine
+          - cli
+          - host-adapter
+      expected_version:
+        description: "Version in package.json must equal this value"
+        required: false
+        default: "2.14.0"
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24 (npm >= 11.5.1 required for OIDC)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Verify npm version
+        run: npm --version
+
+      - name: Verify repository field matches trusted publisher
+        working-directory: packages/${{ inputs.package }}
+        run: |
+          REPO=$(node -p "require('./package.json').repository?.url || ''")
+          echo "repository: $REPO"
+          case "$REPO" in
+            *"Songsong13667288759/redpacket-bangbang-npm.git"*) ;;
+            *) echo "::error::repository.url does not match Songsong13667288759/redpacket-bangbang-npm"; exit 1 ;;
+          esac
+
+      - name: Verify version if provided
+        if: inputs.expected_version != ''
+        working-directory: packages/${{ inputs.package }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          test "$V" = "${{ inputs.expected_version }}" || { echo "::error::version mismatch: $V != ${{ inputs.expected_version }}"; exit 1; }
+
+      - name: Publish with short-lived OIDC token (no stored npm token)
+        working-directory: packages/${{ inputs.package }}
+        env:
+          NPM_CONFIG_PROVENANCE: "true"
+          NPM_CONFIG_USERCONFIG: /dev/null
+        run: npm publish --access public
+
+      - name: Verify published version (with registry sync retry)
+        run: |
+          V=$(node -p "require('./packages/${{ inputs.package }}/package.json').version")
+          PKG="@redpacket-bangbang/${{ inputs.package }}@$V"
+          for i in $(seq 1 8); do
+            if npm view "$PKG" version dist.tarball; then exit 0; fi
+            echo "registry syncing, retry $i/8..."
+            sleep 10
+          done
+          echo "::warning::Publish succeeded but registry not yet synced for $PKG; verify later."
